@@ -1,49 +1,52 @@
-// MECHANICS
-
 (function initTheme() {
-  const savedTheme = localStorage.getItem('theme') || 'auto';
-  setTheme(savedTheme);
+  const theme = localStorage.getItem('theme');
+  if (theme) {
+    setTheme(theme);
+  }
 })();
 
-
 document.addEventListener('DOMContentLoaded', () => {
-  const themeButtons = document.querySelectorAll('.theme-button');
-  localStorage.getItem('theme') &&
-    setDisabledButton(themeButtons, localStorage.getItem('theme'));
+  const currentTheme = [...document.documentElement.classList]
+    .find((cn) => cn.startsWith('theme-'))
+    ?.replace('theme-', '');
+  const themeButtons = [
+    ...document.querySelectorAll('.header__theme-menu-button'),
+  ];
+  setActiveButton(themeButtons, currentTheme);
+
   themeButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      const buttonTheme = [...button.classList]
-        .find((className) => {
-          return className.startsWith('theme-button_theme_');
-        })
-        .replace('theme-button_theme_', '');
-      setTheme(buttonTheme);
-      setDisabledButton(themeButtons, buttonTheme);
+      const chosenTheme = [...button.classList]
+        .find((cn) => cn.includes('_type_'))
+        .split('_type_')[1];
+      setTheme(chosenTheme);
+      setActiveButton(themeButtons, chosenTheme);
     });
   });
 });
 
-// UTILS
-
 function setTheme(theme) {
-  document.documentElement.className = `${theme}-mode`;
+  document.documentElement.className = '';
+  document.documentElement.classList.add(`theme-${theme}`);
   localStorage.setItem('theme', theme);
 }
 
-function setDisabledButton(themeButtons, theme) {
-  const buttonToDisable = [...themeButtons].find((button) => {
-    return [...button.classList].includes(`theme-button_theme_${theme}`);
+function setActiveButton(buttonsArray, theme) {
+  buttonsArray.forEach((button) => {
+    button.classList.remove('header__theme-menu-button_active');
+    button.removeAttribute('disabled');
   });
-
-  if (buttonToDisable) {
-    buttonToDisable.disabled = true;
+  const target = buttonsArray.find((button) =>
+    button.classList.contains(`header__theme-menu-button_type_${theme}`)
+  );
+  if (target) {
+    target.classList.add('header__theme-menu-button_active');
+    target.setAttribute('disabled', true);
+  } else {
+    const autoButton = document.querySelector(
+      '.header__theme-menu-button_type_auto'
+    );
+    autoButton.classList.add('header__theme-menu-button_active');
+    autoButton.setAttribute('disabled', true);
   }
-
-  [...themeButtons]
-    .filter((button) => {
-      return ![...button.classList].includes(`theme-button_theme_${theme}`);
-    })
-    .forEach((button) => {
-      button.disabled = false;
-    });
 }

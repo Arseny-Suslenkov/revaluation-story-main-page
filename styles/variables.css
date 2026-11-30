@@ -1,0 +1,11 @@
+:root {
+  --bg-color: #6b88c2;
+  --bg-frame-color: #4a618c;
+  --main-font: "Farro", sans-serif;
+  --accent-font: "SpecialElite", serif;
+  --heading-font: "Monoton", monospace;
+  --text-color: #fff;
+  --text-bg-color: #b5c4bf;
+  --text-accent-color: #2b3336;
+  --main-character-color: #2b3336;
+}
