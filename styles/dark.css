@@ -5,10 +5,6 @@
   --text-accent-color: var(--text-color);
 }
 
-:root.theme-dark .chapter__content {
-  text-shadow: none;
-}
-
 :root.theme-dark .cover::after {
   opacity: 1;
 }
@@ -19,10 +15,6 @@
     --bg-frame-color: #2b3f63;
     --text-bg-color: #2b3336;
     --text-accent-color: var(--text-color);
-  }
-
-  :root:not(.theme-light) .chapter__content {
-    text-shadow: none;
   }
 
   :root:not(.theme-light) .cover::after {

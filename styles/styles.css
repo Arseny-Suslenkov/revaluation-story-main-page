@@ -294,7 +294,6 @@ body {
 
 .chapter__content {
   color: var(--text-accent-color);
-  text-shadow: 3px 1px 3px var(--text-color);
   background-color: var(--text-bg-color);
   border-radius: 25px;
   padding: 25px;
